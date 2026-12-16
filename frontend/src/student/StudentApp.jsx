@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { NavLink, Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import { api } from "../api.js";
+import BrandLogo from "../components/BrandLogo.jsx";
 import CommandPalette, { CommandButton } from "../components/CommandPalette.jsx";
 import { SkeletonCards } from "../components/Effects.jsx";
 import { ThemeToggle } from "../theme.jsx";
@@ -39,11 +40,13 @@ export default function StudentApp() {
     <>
       <CommandPalette actions={cmdActions} />
       <header className="topnav">
-        <span className="brandmark"><span className="brand-mark-box" style={{ width: 26, height: 26, fontSize: ".8rem" }}>IS</span> Interview Studio</span>
-        {links.map(([to, l]) => <NavLink key={to} to={"/student/" + to} end={to === ""} className={({ isActive }) => "nav" + (isActive ? " active" : "")}>{l}</NavLink>)}
+        <BrandLogo badge="Student" compact />
+        <nav className="topnav-links" aria-label="Student navigation">
+          {links.map(([to, l]) => <NavLink key={to} to={"/student/" + to} end={to === ""} className={({ isActive }) => "nav" + (isActive ? " active" : "")}>{l}</NavLink>)}
+        </nav>
         <span className="spacer" />
         <CommandButton />
-        <span className="muted" style={{ fontSize: ".9em" }}>{me.name}</span>
+        <span className="tag open">{me.name}</span>
         <ThemeToggle />
         <button className="ghost" onClick={logout}>Sign out</button>
       </header>

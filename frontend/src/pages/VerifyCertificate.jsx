@@ -1,5 +1,6 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { api } from "../api.js";
+import BrandLogo from "../components/BrandLogo.jsx";
 import { ScoreRing, SkeletonCards, useToast } from "../components/Effects.jsx";
 import { Icon } from "../components/Icons.jsx";
 import { SkillBars } from "../components/SkillPanel.jsx";
@@ -22,7 +23,7 @@ export default function VerifyCertificate() {
   return (
     <div className="page report">
       <div className="row between" style={{ marginBottom: 14 }}>
-        <Link to="/" className="brand-logo"><span className="brand-mark-box" style={{ width: 28, height: 28, fontSize: ".82rem" }}>IS</span><span>Interview Studio</span></Link>
+        <BrandLogo badge="Verified" compact />
         <div className="row" style={{ gap: 8 }}>
           <ThemeToggle />
           <button type="button" onClick={copyLink}><Icon name="copy" size={14} /> Copy link</button>

@@ -2,6 +2,7 @@ import Editor from "@monaco-editor/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../api.js";
+import BrandLogo from "../components/BrandLogo.jsx";
 import { ConfirmModal, fireConfetti, isSoundEnabled, playChime, setSoundEnabled, useToast } from "../components/Effects.jsx";
 import { Icon } from "../components/Icons.jsx";
 import LiveChatPanel from "../components/LiveChatPanel.jsx";
@@ -329,6 +330,8 @@ export default function Interview() {
   return (
     <div className={"interview" + (zen ? " zen" : "")}>
       <header className="bar">
+        <BrandLogo compact />
+        <span className="muted" aria-hidden="true">/</span>
         <strong>{state.course || state.title}</strong>
         {state.is_live_proctored && <span className="tag active">Live proctored</span>}
         <span className="muted" style={{ fontSize: ".88em" }}>Q{state.answered + 1}/{state.n_max}</span>

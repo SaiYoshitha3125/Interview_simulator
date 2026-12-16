@@ -70,8 +70,8 @@ export function fireConfetti() {
   try {
     const dark = document.documentElement.getAttribute("data-theme") !== "light";
     const palette = dark
-      ? ["#D3A16E", "#B55E28", "#88B07B", "#F2ECE4", "#E3B584"]
-      : ["#263D20", "#5C6A73", "#9DADA3", "#2E3A3A", "#698672"];
+      ? ["#EE7A68", "#5BA8E6", "#78B89B", "#F5C469", "#F4EFE6"]
+      : ["#DF6252", "#2574B8", "#4C7C68", "#E9A93B", "#1E322D"];
     const cv = document.createElement("canvas");
     cv.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:200";
     cv.width = window.innerWidth;

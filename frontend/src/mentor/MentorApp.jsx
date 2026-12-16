@@ -2,6 +2,7 @@ import Editor from "@monaco-editor/react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useNavigate, useParams } from "react-router-dom";
 import { api } from "../api.js";
+import BrandLogo from "../components/BrandLogo.jsx";
 import CommandPalette, { CommandButton } from "../components/CommandPalette.jsx";
 import LiveChatPanel from "../components/LiveChatPanel.jsx";
 import ReplayPlayer from "../components/ReplayPlayer.jsx";
@@ -26,17 +27,32 @@ function MentorLogin({ onDone }) {
     } catch (x) { setErr(x.message); }
   }
   return (
-    <div className="landing" style={{ gridTemplateColumns: "minmax(0, 440px)", justifyContent: "center" }}>
-      <div className="landing-top"><ThemeToggle /></div>
-      <form className="card form" onSubmit={go}>
-        <h2>Mentor Portal Sign In</h2>
-        <p className="muted" style={{ marginTop: 0 }}>Role-scoped access to your assigned students, bookings, and live coding interviews.</p>
-        <Field label="Mentor Email"><input type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></Field>
-        <Field label="Password" hint="Sample mentors default to: mentor123"><input type="password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoFocus /></Field>
-        <Alert>{err}</Alert>
-        <button className="primary">Sign in as Mentor</button>
-        <small className="muted"><Link to="/">← Back to Student / Guest login</Link> · <Link to="/admin">Admin console</Link></small>
-      </form>
+    <div className="auth-sanctuary-page">
+      <div className="sanctuary-nav-wrap">
+        <header className="sanctuary-nav">
+          <BrandLogo badge="Mentor" />
+          <div className="sanctuary-nav-links">
+            <Link to="/" className="sanctuary-nav-link">Home</Link>
+            <Link to="/mentor" className="sanctuary-nav-link active">Mentor</Link>
+            <Link to="/admin" className="sanctuary-nav-link">Admin</Link>
+          </div>
+          <div className="sanctuary-nav-actions">
+            <ThemeToggle />
+          </div>
+        </header>
+      </div>
+      <div className="auth-sanctuary-center">
+        <form className="sketch-card sketch-card-accent form auth-sanctuary-box" onSubmit={go}>
+          <span className="sketch-note-tag">02 · INTERVIEWER WORKSPACE</span>
+          <h2 style={{ marginTop: 0 }}>Mentor Portal Sign In</h2>
+          <p className="muted" style={{ marginTop: 0 }}>Role-scoped access to your assigned students, bookings, and live coding interviews.</p>
+          <Field label="Mentor Email"><input type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></Field>
+          <Field label="Password" hint="Sample mentors default to: mentor123"><input type="password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoFocus /></Field>
+          <Alert>{err}</Alert>
+          <button className="primary" style={{ marginTop: 6 }}>Sign in as Mentor →</button>
+          <small className="muted" style={{ marginTop: 10 }}><Link to="/">← Back to Home / Student login</Link> · <Link to="/admin">Admin console</Link></small>
+        </form>
+      </div>
     </div>
   );
 }
@@ -227,11 +243,13 @@ export default function MentorApp() {
     <>
       <CommandPalette actions={cmdActions} />
       <header className="topnav">
-        <span className="brandmark"><span className="brand-mark-box" style={{ width: 26, height: 26, fontSize: ".8rem" }}>M</span> Mentor Portal</span>
-        <NavLink to="/mentor" end className={({ isActive }) => "nav" + (isActive ? " active" : "")}>My Interviews &amp; Bookings</NavLink>
+        <BrandLogo badge="Mentor" compact />
+        <nav className="topnav-links" aria-label="Mentor navigation">
+          <NavLink to="/mentor" end className={({ isActive }) => "nav" + (isActive ? " active" : "")}>My Interviews &amp; Bookings</NavLink>
+        </nav>
         <span className="spacer" />
         <CommandButton />
-        <span className="muted" style={{ fontSize: ".9em" }}>{me.name} ({me.email})</span>
+        <span className="tag open">{me.name}</span>
         <ThemeToggle />
         <button className="ghost" onClick={() => { localStorage.removeItem("mentor_token"); setMe(null); nav("/mentor"); }}>Sign out</button>
       </header>

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import { api } from "../api.js";
+import BrandLogo from "../components/BrandLogo.jsx";
 import CommandPalette, { CommandButton } from "../components/CommandPalette.jsx";
 import { Icon } from "../components/Icons.jsx";
 import { Alert, Field } from "../components/ui.jsx";
@@ -55,19 +56,31 @@ function Login({ onDone }) {
     try { const r = await api.admin.login(f); localStorage.setItem("admin_token", r.token); onDone(); } catch (x) { setErr(x.message); }
   }
   return (
-    <div className="landing-shell" style={{ maxWidth: 460, paddingTop: "8vh" }}>
-      <div className="row between" style={{ marginBottom: 16 }}>
-        <Link to="/" className="brand-logo"><span className="brand-mark-box">IS</span><span>Admin Console</span></Link>
-        <ThemeToggle />
+    <div className="auth-sanctuary-page">
+      <div className="sanctuary-nav-wrap">
+        <header className="sanctuary-nav">
+          <BrandLogo badge="Admin" />
+          <div className="sanctuary-nav-links">
+            <Link to="/" className="sanctuary-nav-link">Home</Link>
+            <Link to="/mentor" className="sanctuary-nav-link">Mentor</Link>
+            <Link to="/admin" className="sanctuary-nav-link active">Admin</Link>
+          </div>
+          <div className="sanctuary-nav-actions">
+            <ThemeToggle />
+          </div>
+        </header>
       </div>
-      <form className="card form auth-card" onSubmit={go}>
-        <h2 style={{ marginTop: 0 }}>Admin sign in</h2>
-        <Field label="Username"><input value={f.username} onChange={(e) => setF({ ...f, username: e.target.value })} /></Field>
-        <Field label="Password"><input type="password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoFocus /></Field>
-        <Alert>{err}</Alert>
-        <button className="primary" style={{ marginTop: 6 }}>Sign in →</button>
-        <small className="muted" style={{ marginTop: 8 }}><Link to="/">← Student login</Link> · <Link to="/mentor">Mentor portal</Link></small>
-      </form>
+      <div className="auth-sanctuary-center">
+        <form className="sketch-card sketch-card-accent form auth-sanctuary-box" onSubmit={go}>
+          <span className="sketch-note-tag">03 · GOVERNANCE CONSOLE</span>
+          <h2 style={{ marginTop: 0 }}>Admin sign in</h2>
+          <Field label="Username"><input value={f.username} onChange={(e) => setF({ ...f, username: e.target.value })} /></Field>
+          <Field label="Password"><input type="password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoFocus /></Field>
+          <Alert>{err}</Alert>
+          <button className="primary" style={{ marginTop: 6 }}>Sign in →</button>
+          <small className="muted" style={{ marginTop: 10 }}><Link to="/">← Back to Home / Student login</Link> · <Link to="/mentor">Mentor portal</Link></small>
+        </form>
+      </div>
     </div>
   );
 }
@@ -93,11 +106,8 @@ export default function AdminApp() {
     <div className="admin">
       <CommandPalette actions={cmdActions} />
       <nav className="side">
-        <div className="row between" style={{ padding: "2px 6px 10px" }}>
-          <span className="brand-logo" style={{ fontSize: ".98rem" }}>
-            <span className="brand-mark-box" style={{ width: 26, height: 26, fontSize: ".78rem" }}>IS</span>
-            <span>Admin Studio</span>
-          </span>
+        <div className="row between" style={{ padding: "2px 2px 10px" }}>
+          <BrandLogo badge="Admin" compact />
         </div>
         <CommandButton />
 

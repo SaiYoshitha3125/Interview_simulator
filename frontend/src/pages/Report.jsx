@@ -1,11 +1,13 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../api.js";
+import BrandLogo from "../components/BrandLogo.jsx";
 import { fireConfetti, ScoreRing, SkeletonCards, useToast } from "../components/Effects.jsx";
 import { Icon } from "../components/Icons.jsx";
 import { SkillBars, SkillRadar } from "../components/SkillPanel.jsx";
 import SkillsetPanel from "../components/SkillsetPanel.jsx";
 import { Alert, fmtDate, fmtDuration, useLoad } from "../components/ui.jsx";
+import { ThemeToggle } from "../theme.jsx";
 
 export default function Report() {
   const { id } = useParams();
@@ -39,9 +41,13 @@ export default function Report() {
 
   return (
     <div className="page report">
-      <div className="row between noprint" style={{ marginBottom: 12 }}>
-        <Link to={localStorage.getItem("student_token") ? "/student" : "/"}>← {localStorage.getItem("student_token") ? "My dashboard" : "Home"}</Link>
+      <div className="row between noprint" style={{ marginBottom: 14 }}>
+        <div className="row" style={{ gap: 12 }}>
+          <BrandLogo compact />
+          <Link to={localStorage.getItem("student_token") ? "/student" : "/"} className="small-btn button">← {localStorage.getItem("student_token") ? "My dashboard" : "Home"}</Link>
+        </div>
         <span className="row" style={{ gap: 8 }}>
+          <ThemeToggle compact />
           <button type="button" onClick={copyVerify}><Icon name="copy" size={14} /> Copy verify link</button>
           <Link className="button" to={`/verify/${r.session_id}`}>Public verifier</Link>
           <a className="button primary" href={api.certificatePdfUrl(r.session_id)} target="_blank" rel="noreferrer">PDF Certificate</a>
