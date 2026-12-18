@@ -107,10 +107,12 @@ export default function Landing() {
   const signedIn = localStorage.getItem("student_token");
 
   useEffect(() => {
-    api.config().then(setCfg).catch(() => {});
+    api.config().then((d) => { if (d && d.title) setCfg(d); }).catch(() => {});
     api.courses().then((c) => {
-      setCourses(c);
-      if (c.length) setF((x) => ({ ...x, course_id: x.course_id || String(c[0].id) }));
+      if (Array.isArray(c)) {
+        setCourses(c);
+        if (c.length) setF((x) => ({ ...x, course_id: x.course_id || String(c[0].id) }));
+      }
     }).catch(() => {});
   }, []);
 
